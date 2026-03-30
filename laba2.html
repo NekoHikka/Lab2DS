@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Caesar Cipher</title>
+    <style>
+      body {
+        font-family: monospace;
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 0 20px;
+        background: #fff;
+        color: #000;
+      }
+      h1 {
+        font-size: 1.4em;
+      }
+      label {
+        display: block;
+        margin-top: 12px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        font-family: monospace;
+        font-size: 14px;
+        padding: 8px;
+        border: 1px solid #999;
+      }
+      textarea {
+        resize: vertical;
+      }
+      button {
+        margin-top: 8px;
+        padding: 8px 20px;
+        font-family: monospace;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .result {
+        margin-top: 16px;
+        font-size: 14px;
+      }
+      .result span {
+        font-weight: bold;
+        color: #c00;
+        word-break: break-all;
+      }
+      .error {
+        color: red;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Caesar Cipher</h1>
+
+    <label>Повідомлення:</label>
+    <textarea id="text" rows="4" placeholder="Hello World"></textarea>
+
+    <label>Зсув (0–25):</label>
+    <input id="shift" type="number" min="0" max="25" value="3" />
+
+    <div>
+      <button onclick="process('encrypt')">Зашифрувати</button>
+      <button onclick="process('decrypt')">Розшифрувати</button>
+    </div>
+
+    <div id="error" class="error"></div>
+
+    <div id="result" class="result" style="display: none">
+      <p>Результат: <span id="output"></span></p>
+    </div>
+
+    <script>
+      function caesar(text, shift, encrypt) {
+        if (!encrypt) shift = (26 - shift) % 26;
+        let result = "";
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          const code = c.charCodeAt(0);
+          if (code >= 65 && code <= 90) {
+            result += String.fromCharCode(((code - 65 + shift) % 26) + 65);
+          } else if (code >= 97 && code <= 122) {
+            result += String.fromCharCode(((code - 97 + shift) % 26) + 97);
+          } else {
+            result += c;
+          }
+        }
+        return result;
+      }
+
+      function process(mode) {
+        const text = document.getElementById("text").value;
+        const shift = parseInt(document.getElementById("shift").value);
+        const errorEl = document.getElementById("error");
+
+        if (isNaN(shift) || shift < 0 || shift > 25) {
+          errorEl.textContent = "Зсув має бути від 0 до 25.";
+          document.getElementById("result").style.display = "none";
+          return;
+        }
+        errorEl.textContent = "";
+
+        const output = caesar(text, shift, mode === "encrypt");
+        document.getElementById("output").textContent = output;
+        document.getElementById("result").style.display = "";
+      }
+    </script>
+  </body>
+</html>
